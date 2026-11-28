@@ -1,0 +1,288 @@
+/* Britain in Numbers — the look.
+   Ink navy on warm paper, a vermilion accent, serif display type.
+   System font stacks only: nothing to fetch, nothing to fail offline. */
+
+:root {
+  --ink: #16283e;
+  --ink-soft: #33475e;
+  --paper: #faf7f0;
+  --card: #ffffff;
+  --line: #d9d2c2;
+  --accent: #b3402e;
+  --accent-dark: #8f2f20;
+  --teal: #0f766e;
+  --navy: #1b3a5c;
+  --muted: #6b7280;
+  --focus: #1b3a5c;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+h1 { font-size: 2.5rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.5rem; margin: 2rem 0 0.75rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.35rem; }
+h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+
+a { color: var(--navy); }
+a:hover { color: var(--accent); }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---- header ---- */
+.site-header { background: var(--ink); color: #fff; }
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.1rem 1.25rem 0.35rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.brand-sub { margin: 0; color: #c9d3de; font-size: 0.95rem; }
+
+nav {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.35rem 1.25rem 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.1rem;
+}
+nav a {
+  color: #dbe3ec;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover { color: #fff; }
+nav a.active { color: #fff; border-bottom-color: var(--accent); font-weight: 700; }
+
+/* ---- layout ---- */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.page-head { margin-bottom: 1.25rem; }
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 62ch; margin: 0; }
+
+.hero { padding: 0.75rem 0 0.5rem; }
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.6rem;
+}
+.hero h1 { font-size: 3rem; }
+.hero .lede { font-size: 1.2rem; }
+
+/* ---- stat cards ---- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin: 1.25rem 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: 6px;
+  padding: 0.9rem 1rem 0.8rem;
+}
+.card-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.card-value {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0.25rem 0;
+  color: var(--ink);
+}
+.card-detail { font-size: 0.92rem; color: var(--ink-soft); }
+.card-source { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
+
+/* ---- search ---- */
+.search-block { margin: 1.75rem 0; }
+.search-block label { font-weight: 700; display: block; margin-bottom: 0.4rem; }
+.search-block input[type="search"] {
+  width: 100%;
+  max-width: 560px;
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 6px;
+  background: #fff;
+}
+.search-count { font-size: 0.9rem; color: var(--muted); margin: 0.4rem 0 0.6rem; }
+.index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 1.5rem;
+}
+.index-item { break-inside: avoid; border-bottom: 1px solid var(--line); }
+.index-item a {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+.index-item a:hover .index-name { color: var(--accent); text-decoration: underline; }
+.index-name { font-weight: 600; }
+.index-value { font-weight: 700; color: var(--navy); margin-left: auto; text-align: right; }
+.index-when { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+/* ---- charts ---- */
+.chart-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.chart-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.9rem 1rem 0.75rem;
+  margin: 0 0 1.25rem;
+}
+.chart-box figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-bottom: 0.5rem; }
+.chart-box figcaption strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; }
+.chart-box figcaption span { font-size: 0.88rem; color: var(--muted); }
+.chart { width: 100%; height: auto; display: block; }
+.chart-axis { stroke: #9aa5b1; stroke-width: 1; }
+.chart-value { font-size: 12.5px; font-weight: 700; fill: var(--ink); font-family: inherit; }
+.chart-value-white { font-size: 12.5px; font-weight: 700; fill: #fff; font-family: inherit; }
+.chart-label { font-size: 11.5px; fill: var(--ink-soft); font-family: inherit; }
+.chart-line { fill: none; stroke: var(--navy); stroke-width: 2.5; }
+.chart-dot { fill: var(--accent); }
+.chart-target { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart-target-label { font-size: 11.5px; fill: var(--accent); font-weight: 700; font-family: inherit; }
+
+/* ---- tables ---- */
+.table-wrap { overflow-x: auto; margin: 0.75rem 0 1rem; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.data-table thead th {
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.88rem;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.data-table thead th:hover { background: var(--navy); }
+.data-table tbody tr:nth-child(even) { background: #f4f0e6; }
+.data-table td:first-child { font-weight: 600; }
+.sort-arrow { display: inline-block; width: 0.6em; }
+th[aria-sort="ascending"] .sort-arrow::after { content: "▲"; font-size: 0.7em; }
+th[aria-sort="descending"] .sort-arrow::after { content: "▼"; font-size: 0.7em; }
+.table-hint { font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 0; }
+
+/* ---- lists, notes ---- */
+.releases { list-style: none; margin: 0; padding: 0; }
+.releases li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr auto;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.release-date { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.release-source { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.source-list { line-height: 1.7; }
+.source-note { font-size: 0.88rem; color: var(--muted); }
+.callout {
+  background: #fdf3e7;
+  border-left: 4px solid var(--accent);
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+
+/* ---- footer ---- */
+.site-footer {
+  border-top: 3px solid var(--ink);
+  background: #efece3;
+  padding: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.site-footer p { max-width: 1080px; margin: 0.35rem auto; }
+
+/* ---- phone ---- */
+@media (max-width: 760px) {
+  h1 { font-size: 2rem; }
+  .hero h1 { font-size: 2.3rem; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .chart-pair { grid-template-columns: 1fr; }
+  .index-list { columns: 1; }
+  .releases li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .header-inner { padding-bottom: 0; }
+  nav { gap: 0.1rem 0.85rem; }
+  .card-value { font-size: 1.55rem; }
+}
+@media (max-width: 460px) {
+  .card-grid { grid-template-columns: 1fr; }
+  body { font-size: 15px; }
+}
+
+/* Four-card rows (economy, people, work, health, education, energy, housing). */
+.card-grid.four { grid-template-columns: repeat(4, 1fr); }
+/* Three-card rows (emergency care). */
+.card-grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) {
+  .card-grid.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 460px) {
+  .card-grid.four { grid-template-columns: 1fr; }
+}
